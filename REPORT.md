@@ -1,7 +1,11 @@
 # Assignment 5: Collective Communication — Part 1: Setup and Ring AllGather
 
 Repo: https://github.com/908rahul/CS422-HW5
-Code: `collectives.py` (`allgather_ring`), `test_ring.py` (correctness + timing)
+Code links (pinned to commit 82dda04):
+- Ring AllGather, `allgather_ring`: [collectives.py L5-L24](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/collectives.py#L5-L24)
+- Process-group setup: [test_ring.py L13-L17](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/test_ring.py#L13-L17)
+- Correctness test: [test_ring.py L18-L24](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/test_ring.py#L18-L24)
+- Timing: [test_ring.py L25-L37](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/test_ring.py#L25-L37)
 
 ## 1. Setup
 Each experiment launches P processes on one machine with `torch.multiprocessing.spawn`.
