@@ -1,7 +1,15 @@
-# Assignment 5: Collective Communication — Part 1: Setup and Ring AllGather
+# Assignment 5: Collective Communication
+
+CS 422: Computer Networks, Fall 2026
+
+Group: Rahul Siddharth, Vraj Patel, Jay Sunkara, Priyanka Soe
+
+# Part 1: Setup and Ring AllGather
 
 Repo: https://github.com/908rahul/CS422-HW5
+
 Code links (pinned to commit 82dda04):
+
 - Ring AllGather, `allgather_ring`: [collectives.py L5-L24](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/collectives.py#L5-L24)
 - Process-group setup: [test_ring.py L13-L17](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/test_ring.py#L13-L17)
 - Correctness test: [test_ring.py L18-L24](https://github.com/908rahul/CS422-HW5/blob/82dda041076c24a5050684c4f45e788297199592/test_ring.py#L18-L24)
@@ -58,7 +66,18 @@ Reproduce: `python3 test_ring.py`
 
 Code: `collectives.py` (all algorithms), `test_collectives.py` (correctness),
 `benchmark.py` (experiments → `results.csv`), `plot.py` (figures).
-<!-- LINKS-PART2: fill in pinned line-range links after pushing -->
+
+Code links (pinned to commit bebe628):
+
+- Recursive doubling AllGather, `allgather_recursive_doubling`: [collectives.py L32-L50](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/collectives.py#L32-L50)
+- Swing AllGather (peer function, schedule, `allgather_swing`): [collectives.py L53-L103](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/collectives.py#L53-L103)
+- Binary tree Broadcast, `broadcast_binary_tree`: [collectives.py L106-L114](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/collectives.py#L106-L114)
+- Binomial tree Broadcast, `broadcast_binomial_tree`: [collectives.py L117-L134](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/collectives.py#L117-L134)
+- Correctness tests: [test_collectives.py L13-L56](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/test_collectives.py#L13-L56)
+- Benchmark: [benchmark.py L17-L69](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/benchmark.py#L17-L69)
+- Plots: [plot.py L1-L30](https://github.com/908rahul/CS422-HW5/blob/bebe628a36de2bb2e808b88c6bf1b4f07b4fde35/plot.py#L1-L30)
+
+(Ring AllGather and its test are linked in Part 1; they are in the same files at an earlier commit.)
 
 ## 5. Algorithms
 
@@ -68,7 +87,7 @@ rank r XOR k, so the data it holds doubles each step.
 
 **AllGather, Swing** (`allgather_swing`; power-of-two ranks). Also log2(P) steps, but the
 peer at step s is r + ρ(s) for even r and r − ρ(s) for odd r (mod P), with
-ρ(s) = Σ_{i≤s}(−2)^i = 1, −1, 3, −5, 11, …. Peers therefore alternate direction and stay
+ρ(s) = (−2)^0 + (−2)^1 + … + (−2)^s = 1, −1, 3, −5, 11, …. Peers therefore alternate direction and stay
 close on a ring. Each rank computes locally (identically on all ranks) which blocks every rank
 holds before each step, and asserts that peers are symmetric and that exchanges never overlap.
 The blocks held are not contiguous, so they are packed into a staging buffer before sending
