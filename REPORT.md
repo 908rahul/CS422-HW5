@@ -1,6 +1,6 @@
 # Assignment 5: Collective Communication — Part 1: Setup and Ring AllGather
 
-Repo: <insert GitHub/GitLab link>
+Repo: https://github.com/908rahul/CS422-HW5
 Code: `collectives.py` (`allgather_ring`), `test_ring.py` (correctness + timing)
 
 ## 1. Setup
